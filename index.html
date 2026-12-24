@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>FlexTab 新标签页 - 54 个效率小组件与动态壁纸</title>
+        <meta
+            name="description"
+            content="FlexTab 把浏览器新标签页变成可自由布置的桌面：54 个效率小组件（待办、日历、天气、番茄钟、备忘录、股票）、7 种动态壁纸、多引擎搜索与多端同步。支持 Chrome、Edge 扩展，也可直接打开 web.flextab.cn 网页版，免费使用。"
+        />
+        <meta
+            name="keywords"
+            content="新标签页,FlexTab,Chrome 新标签页,Edge 新标签页,网页版新标签页,浏览器起始页,效率小组件,动态壁纸,自定义壁纸,待办,日历,天气,番茄钟,备忘录,股票,书签,多引擎搜索,多端同步,web.flextab.cn"
+        />
+        <meta name="author" content="FlexTab" />
+        <meta name="application-name" content="FlexTab" />
+        <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+        <meta name="format-detection" content="telephone=no" />
+        <link rel="canonical" href="./" />
+        <meta name="theme-color" content="#f6faf8" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#080f0c" media="(prefers-color-scheme: dark)" />
+
+        <!-- Open Graph / 社交分享：绑定自定义域名后，建议把 og:image 改成绝对地址 -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="FlexTab" />
+        <meta property="og:locale" content="zh_CN" />
+        <meta property="og:title" content="FlexTab 新标签页 - 把新标签页变成你的桌面" />
+        <meta
+            property="og:description"
+            content="54 个效率小组件、7 种动态壁纸，拖拽排布、多端同步。支持 Chrome、Edge 扩展，也可直接打开网页版。"
+        />
+        <meta property="og:image" content="assets/og.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="FlexTab 新标签页：时钟、搜索框、天气、待办与番茄钟小组件" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="FlexTab 新标签页 - 把新标签页变成你的桌面" />
+        <meta
+            name="twitter:description"
+            content="54 个效率小组件、7 种动态壁纸，拖拽排布、多端同步。免费使用。"
+        />
+        <meta name="twitter:image" content="assets/og.jpg" />
+
+        <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg" />
+
+        <script>
+            (function () {
+                try {
+                    var saved = localStorage.getItem("flextab-theme");
+                    if (saved === "light" || saved === "dark") {
+                        document.documentElement.dataset.theme = saved;
+                    }
+                } catch (e) {}
+            })();
+        </script>
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": "FlexTab 新标签页",
+                "description": "把浏览器新标签页变成可自由布置的桌面：54 个效率小组件、7 种动态壁纸、多引擎搜索与多端同步，支持 Chrome、Edge 扩展与网页版。",
+                "applicationCategory": "BrowserApplication",
+                "operatingSystem": "Any",
+                "inLanguage": "zh-CN",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "CNY"
+                },
+                "featureList": [
+                    "54 个效率小组件",
+                    "7 种动态壁纸与自定义背景",
+                    "拖拽排布与书签分组",
+                    "多引擎搜索",
+                    "多端同步"
+                ]
+            }
+        </script>
+
+        <style>
+            :root {
+                --bg: #f6faf8;
+                --bg-glow: #dff5e9;
+                --surface: rgba(255, 255, 255, 0.78);
+                --surface-strong: #ffffff;
+                --text: #10291f;
+                --muted: #587266;
+                --border: rgba(12, 86, 54, 0.11);
+                --brand: #05965a;
+                --cta-bg: #078451;
+                --cta-text: #ffffff;
+                --shadow: 0 24px 60px -28px rgba(8, 72, 44, 0.28);
+                --radius: 18px;
+                color-scheme: light;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                :root:not([data-theme="light"]) {
+                    --bg: #080f0c;
+                    --bg-glow: #123a28;
+                    --surface: rgba(22, 36, 29, 0.76);
+                    --surface-strong: #14231b;
+                    --text: #eef7f2;
+                    --muted: #9bb5a7;
+                    --border: rgba(160, 235, 198, 0.14);
+                    --brand: #44dc98;
+                    --cta-bg: #35d18a;
+                    --cta-text: #052116;
+                    --shadow: 0 28px 70px -30px rgba(0, 0, 0, 0.8);
+                    color-scheme: dark;
+                }
+            }
+
+            :root[data-theme="dark"] {
+                --bg: #080f0c;
+                --bg-glow: #123a28;
+                --surface: rgba(22, 36, 29, 0.76);
+                --surface-strong: #14231b;
+                --text: #eef7f2;
+                --muted: #9bb5a7;
+                --border: rgba(160, 235, 198, 0.14);
+                --brand: #44dc98;
+                --cta-bg: #35d18a;
+                --cta-text: #052116;
+                --shadow: 0 28px 70px -30px rgba(0, 0, 0, 0.8);
+                color-scheme: dark;
+            }
+
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+                -webkit-text-size-adjust: 100%;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                background: var(--bg);
+                color: var(--text);
+                font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                    "Microsoft YaHei", "Segoe UI", sans-serif;
+                line-height: 1.6;
+                -webkit-font-smoothing: antialiased;
+                transition: background-color 0.25s ease, color 0.25s ease;
+            }
+
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: -1;
+                pointer-events: none;
+                background: radial-gradient(60% 45% at 50% -8%, var(--bg-glow), transparent 72%);
+                opacity: 0.72;
+            }
+
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+
+            a:focus-visible,
+            button:focus-visible {
+                outline: 2px solid var(--brand);
+                outline-offset: 3px;
+                border-radius: 8px;
+            }
+
+            .wrap {
+                width: 100%;
+                max-width: 1080px;
+                margin: 0 auto;
+                padding: 0 24px;
+            }
+
+            .sr-only {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip: rect(0 0 0 0);
+                white-space: nowrap;
+            }
+
+            /* 顶栏 */
+            .site-header {
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                backdrop-filter: saturate(180%) blur(18px);
+                -webkit-backdrop-filter: saturate(180%) blur(18px);
+                background: var(--surface);
+                border-bottom: 1px solid var(--border);
+            }
+
+            .bar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                height: 64px;
+                gap: 20px;
+            }
+
+            .brand {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 18px;
+                font-weight: 650;
+                letter-spacing: -0.01em;
+                white-space: nowrap;
+            }
+
+            .brand img {
+                width: 30px;
+                height: 30px;
+                display: block;
+                border-radius: 8px;
+            }
+
+            .nav {
+                display: flex;
+                align-items: center;
+                gap: 28px;
+                color: var(--muted);
+                font-size: 14px;
+            }
+
+            .nav a:hover {
+                color: var(--text);
+            }
+
+            .theme-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 36px;
+                height: 36px;
+                padding: 0;
+                border: 1px solid var(--border);
+                border-radius: 11px;
+                background: var(--surface-strong);
+                color: var(--text);
+                cursor: pointer;
+                transition: border-color 0.2s ease, transform 0.2s ease;
+            }
+
+            .theme-btn:hover {
+                border-color: var(--brand);
+                transform: translateY(-1px);
+            }
+
+            .theme-btn svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .icon-moon {
+                display: none;
+            }
+
+            .icon-sun {
+                display: block;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                :root:not([data-theme="light"]) .icon-sun {
+                    display: none;
+                }
+
+                :root:not([data-theme="light"]) .icon-moon {
+                    display: block;
+                }
+            }
+
+            :root[data-theme="dark"] .icon-sun {
+                display: none;
+            }
+
+            :root[data-theme="dark"] .icon-moon {
+                display: block;
+            }
+
+            /* 首屏 */
+            .hero {
+                padding: 74px 0 56px;
+                text-align: center;
+            }
+
+            .eyebrow {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                margin: 0 0 22px;
+                padding: 6px 14px;
+                border: 1px solid var(--border);
+                border-radius: 999px;
+                background: var(--surface);
+                color: var(--muted);
+                font-size: 13px;
+                letter-spacing: 0.01em;
+            }
+
+            .eyebrow::before {
+                content: "";
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: var(--brand);
+            }
+
+            h1 {
+                margin: 0;
+                font-size: 54px;
+                font-weight: 700;
+                letter-spacing: -0.035em;
+                line-height: 1.18;
+            }
+
+            h1 span {
+                color: var(--brand);
+            }
+
+            .lead {
+                max-width: 640px;
+                margin: 20px auto 0;
+                color: var(--muted);
+                font-size: 17px;
+                line-height: 1.75;
+            }
+
+            /* 三个使用入口 */
+            .entries {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 14px;
+                margin: 40px auto 0;
+                max-width: 880px;
+            }
+
+            .entry {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding: 16px 18px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                background: var(--surface);
+                text-align: left;
+                box-shadow: 0 8px 24px -18px rgba(0, 0, 0, 0.3);
+                transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            }
+
+            .entry:hover {
+                transform: translateY(-3px);
+                border-color: var(--brand);
+                box-shadow: var(--shadow);
+            }
+
+            .entry-primary {
+                background: var(--cta-bg);
+                border-color: transparent;
+                color: var(--cta-text);
+            }
+
+            .entry-primary:hover {
+                border-color: transparent;
+                filter: brightness(1.05);
+            }
+
+            .entry-primary .entry-icon {
+                background: rgba(255, 255, 255, 0.92);
+                border: 1px solid rgba(255, 255, 255, 0.35);
+            }
+
+            .entry-icon {
+                flex: none;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                border-radius: 12px;
+                background: rgba(255, 255, 255, 0.16);
+            }
+
+            .entry:not(.entry-primary) .entry-icon {
+                background: var(--surface-strong);
+                border: 1px solid var(--border);
+            }
+
+            .entry-icon svg {
+                width: 22px;
+                height: 22px;
+                display: block;
+            }
+
+            .entry-copy {
+                min-width: 0;
+                flex: 1;
+            }
+
+            .entry-title {
+                display: block;
+                font-size: 15px;
+                font-weight: 600;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .entry-sub {
+                display: block;
+                font-size: 12px;
+                opacity: 0.76;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .entry-arrow {
+                flex: none;
+                opacity: 0.7;
+                font-size: 16px;
+                line-height: 1;
+            }
+
+            /* 产品预览 */
+            .preview {
+                margin: 52px auto 0;
+                max-width: 960px;
+                border: 1px solid var(--border);
+                border-radius: 20px;
+                overflow: hidden;
+                background: var(--surface-strong);
+                box-shadow: var(--shadow);
+            }
+
+            .preview-bar {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                height: 38px;
+                padding: 0 16px;
+                border-bottom: 1px solid var(--border);
+                background: var(--surface);
+            }
+
+            .dot {
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+            }
+
+            .dot:nth-child(1) {
+                background: #ff5f57;
+            }
+
+            .dot:nth-child(2) {
+                background: #febc2e;
+            }
+
+            .dot:nth-child(3) {
+                background: #28c840;
+            }
+
+            .preview-label {
+                margin-left: 10px;
+                color: var(--muted);
+                font-size: 12px;
+            }
+
+            .preview img {
+                width: 100%;
+                height: auto;
+            }
+
+            .preview-light {
+                display: block;
+            }
+
+            .preview-dark {
+                display: none;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                :root:not([data-theme="light"]) .preview-light {
+                    display: none;
+                }
+
+                :root:not([data-theme="light"]) .preview-dark {
+                    display: block;
+                }
+            }
+
+            :root[data-theme="dark"] .preview-light {
+                display: none;
+            }
+
+            :root[data-theme="dark"] .preview-dark {
+                display: block;
+            }
+
+            /* 特性 */
+            .features {
+                padding: 40px 0 88px;
+            }
+
+            .feature-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 18px;
+            }
+
+            .feature {
+                padding: 26px 26px 28px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                background: var(--surface);
+            }
+
+            .feature h2 {
+                margin: 0 0 8px;
+                font-size: 17px;
+                font-weight: 650;
+                letter-spacing: -0.01em;
+            }
+
+            .feature p {
+                margin: 0;
+                color: var(--muted);
+                font-size: 14px;
+                line-height: 1.75;
+            }
+
+            /* 页脚 */
+            .site-footer {
+                border-top: 1px solid var(--border);
+                padding: 28px 0 36px;
+                color: var(--muted);
+                font-size: 13px;
+            }
+
+            .footer-inner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .footer-links {
+                display: flex;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .footer-links a:hover {
+                color: var(--brand);
+            }
+
+            @media (max-width: 860px) {
+                .entries,
+                .feature-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .entries {
+                    max-width: 460px;
+                }
+
+                .hero {
+                    padding: 56px 0 40px;
+                }
+
+                h1 {
+                    font-size: 40px;
+                }
+            }
+
+            @media (max-width: 560px) {
+                .wrap {
+                    padding: 0 18px;
+                }
+
+                .nav a {
+                    display: none;
+                }
+
+                h1 {
+                    font-size: 34px;
+                }
+
+                .lead {
+                    font-size: 15px;
+                }
+
+                .preview {
+                    margin-top: 36px;
+                    border-radius: 14px;
+                }
+
+                .preview-bar {
+                    height: 32px;
+                    padding: 0 12px;
+                }
+
+                .dot {
+                    width: 8px;
+                    height: 8px;
+                }
+
+                .features {
+                    padding: 24px 0 64px;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                html {
+                    scroll-behavior: auto;
+                }
+
+                *,
+                *::before,
+                *::after {
+                    transition-duration: 0.01ms !important;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <header class="site-header">
+            <div class="wrap bar">
+                <a class="brand" href="#top" aria-label="FlexTab 首页">
+                    <img src="assets/logo-mark.svg" alt="" width="30" height="30" />
+                    <span>FlexTab</span>
+                </a>
+                <nav class="nav" aria-label="页面导航">
+                    <a href="#get">获取方式</a>
+                    <a href="#features">功能亮点</a>
+                    <a href="https://web.flextab.cn/" target="_blank" rel="noopener noreferrer">网页版</a>
+                </nav>
+                <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换深浅色" title="切换深浅色">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+                    </svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main id="top">
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="wrap">
+                    <p class="eyebrow">免费使用 · 无需注册</p>
+                    <h1 id="hero-title">把新标签页，<br /><span>变成你的桌面</span></h1>
+                    <p class="lead">
+                        54 个效率小组件、7 种动态壁纸，拖拽排布、多端同步。常用网站与每日信息，打开浏览器就能看到。
+                    </p>
+
+                    <div class="entries" id="get" aria-label="选择使用方式">
+                        <a
+                            class="entry entry-primary"
+                            href="https://chromewebstore.google.com/detail/bmlnmklpjkgebkanggkomefmmfdfmode"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <span class="entry-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.34 5.5A9.96 9.96 0 0 1 12 2Z" fill="#EA4335" />
+                                    <path d="M3.34 5.5 7.67 9.5A5 5 0 0 0 9 14H2.08A10 10 0 0 1 3.34 5.5Z" fill="#FBBC05" />
+                                    <path d="M12 22a10 10 0 0 1-9.92-8H9a5 5 0 0 0 8.66-2.5l4.33 4A9.96 9.96 0 0 1 12 22Z" fill="#34A853" />
+                                    <circle cx="12" cy="12" r="5" fill="#fff" />
+                                    <circle cx="12" cy="12" r="4" fill="#4285F4" />
+                                </svg>
+                            </span>
+                            <span class="entry-copy">
+                                <span class="entry-title">安装到 Chrome</span>
+                                <span class="entry-sub">Chrome 应用商店</span>
+                            </span>
+                            <span class="entry-arrow" aria-hidden="true">→</span>
+                        </a>
+
+                        <a
+                            class="entry"
+                            href="https://microsoftedge.microsoft.com/addons/detail/dfppdiggdmfglkjnmfldojfmdfpeknlj"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <span class="entry-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="9.5" fill="#0B7BC1" />
+                                    <path d="M4.4 15.6c1.4 2.6 4.3 4.4 7.6 4.4 4.7 0 8.3-3 8.6-7.2-.9 1-2.2 1.7-3.8 1.9-2.9.4-5.5-.8-6.7-3.1-1-1.9-.4-4 1.1-5.4A9.5 9.5 0 0 0 4.4 15.6Z" fill="#28C8B6" />
+                                    <path d="M4.3 9.4A9.5 9.5 0 0 1 19.6 9c-1.8-.9-4.5-.8-6.4.4-1.7 1-2.4 2.9-1.8 4.5-2.5-.3-5.3-1.6-7.1-4.5Z" fill="#66E1A6" />
+                                </svg>
+                            </span>
+                            <span class="entry-copy">
+                                <span class="entry-title">安装到 Edge</span>
+                                <span class="entry-sub">Microsoft Edge 加载项</span>
+                            </span>
+                            <span class="entry-arrow" aria-hidden="true">→</span>
+                        </a>
+
+                        <a
+                            class="entry"
+                            href="https://web.flextab.cn/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <span class="entry-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="M3.4 9h17.2M3.4 15h17.2" />
+                                    <ellipse cx="12" cy="12" rx="4" ry="9" />
+                                </svg>
+                            </span>
+                            <span class="entry-copy">
+                                <span class="entry-title">直接用网页版</span>
+                                <span class="entry-sub">web.flextab.cn</span>
+                            </span>
+                            <span class="entry-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </div>
+
+                    <div class="preview" aria-label="FlexTab 界面预览">
+                        <div class="preview-bar" aria-hidden="true">
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                            <span class="preview-label">FlexTab 新标签页预览</span>
+                        </div>
+                        <img
+                            class="preview-light"
+                            src="assets/preview-light.jpg"
+                            width="1280"
+                            height="640"
+                            alt="FlexTab 浅色桌面：动态草地背景、搜索框、天气、热搜、番茄钟、日历与常用书签"
+                        />
+                        <img
+                            class="preview-dark"
+                            src="assets/preview-dark.jpg"
+                            width="1280"
+                            height="640"
+                            alt="FlexTab 深色桌面：蓝色夜色背景、搜索框、天气、热搜、番茄钟、日历与常用书签"
+                        />
+                    </div>
+                </div>
+            </section>
+
+            <section class="features" id="features" aria-labelledby="features-title">
+                <div class="wrap">
+                    <h2 id="features-title" class="sr-only">功能亮点</h2>
+                    <div class="feature-grid">
+                        <article class="feature">
+                            <h2>自由布置的小组件</h2>
+                            <p>待办、日历、天气、番茄钟、备忘录、股票、汇率、世界时钟等 54 个小组件，位置与大小都能按习惯调整。</p>
+                        </article>
+                        <article class="feature">
+                            <h2>会呼吸的背景</h2>
+                            <p>7 种动态壁纸随时间与天气变化，也能换主题、纯色、渐变，或使用自己的图片与视频做背景。</p>
+                        </article>
+                        <article class="feature">
+                            <h2>一处设置，多端一致</h2>
+                            <p>书签分组、多引擎搜索、浅色与深色外观，登录后可在多台设备之间同步布局与设置。</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="wrap footer-inner">
+                <span>FlexTab · 免费使用</span>
+                <div class="footer-links">
+                    <a href="https://chromewebstore.google.com/detail/bmlnmklpjkgebkanggkomefmmfdfmode" target="_blank" rel="noopener noreferrer">Chrome</a>
+                    <a href="https://microsoftedge.microsoft.com/addons/detail/dfppdiggdmfglkjnmfldojfmdfpeknlj" target="_blank" rel="noopener noreferrer">Edge</a>
+                    <a href="https://web.flextab.cn/" target="_blank" rel="noopener noreferrer">web.flextab.cn</a>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            (function () {
+                var btn = document.getElementById("theme-toggle");
+                var root = document.documentElement;
+                var mq = window.matchMedia("(prefers-color-scheme: dark)");
+
+                function current() {
+                    return root.dataset.theme || (mq.matches ? "dark" : "light");
+                }
+
+                function syncLabel() {
+                    btn.setAttribute("aria-label", current() === "dark" ? "切换到浅色" : "切换到深色");
+                }
+
+                btn.addEventListener("click", function () {
+                    var next = current() === "dark" ? "light" : "dark";
+                    root.dataset.theme = next;
+                    try {
+                        localStorage.setItem("flextab-theme", next);
+                    } catch (e) {}
+                    syncLabel();
+                });
+
+                mq.addEventListener("change", function () {
+                    if (!root.dataset.theme) syncLabel();
+                });
+
+                syncLabel();
+            })();
+        </script>
+    </body>
+</html>
