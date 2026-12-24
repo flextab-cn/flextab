@@ -4,9 +4,9 @@
 
 # FlexTab 新标签页
 
-**把新标签页，变成你的桌面。**
+**把新标签页与浏览器起始页，变成你的桌面。**
 
-54 个效率小组件、7 种动态壁纸，拖拽排布、多端同步。免费使用，无需注册。
+浏览器美化与效率兼得：54 个效率小组件、7 种动态壁纸，拖拽排布、多端同步。免费使用，无需注册。
 
 [**安装到 Chrome**](https://chromewebstore.google.com/detail/bmlnmklpjkgebkanggkomefmmfdfmode)
 ·

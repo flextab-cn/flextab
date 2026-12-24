@@ -3,14 +3,14 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <title>FlexTab 新标签页 - 54 个效率小组件与动态壁纸</title>
+        <title>FlexTab 新标签页 - 浏览器美化与效率小组件</title>
         <meta
             name="description"
-            content="FlexTab 把浏览器新标签页变成可自由布置的桌面：54 个效率小组件（待办、日历、天气、番茄钟、备忘录、股票）、7 种动态壁纸、多引擎搜索与多端同步。支持 Chrome、Edge 扩展，也可直接打开 web.flextab.cn 网页版，免费使用。"
+            content="FlexTab（newtab）是免费的浏览器美化与效率工具：把 Chrome、Edge 新标签页和起始页变成自由布置的桌面，54 个小组件（待办、日历、天气、番茄钟、股票）、7 种动态壁纸、多端同步。免安装可直接打开 web.flextab.cn 网页版。"
         />
         <meta
             name="keywords"
-            content="新标签页,FlexTab,Chrome 新标签页,Edge 新标签页,网页版新标签页,浏览器起始页,效率小组件,动态壁纸,自定义壁纸,待办,日历,天气,番茄钟,备忘录,股票,书签,多引擎搜索,多端同步,web.flextab.cn"
+            content="新标签页,newtab,new tab,FlexTab,浏览器美化,主页美化,浏览器桌面,浏览器起始页,Chrome 新标签页,Edge 新标签页,网页版新标签页,新标签页插件,效率小组件,动态壁纸,自定义壁纸,待办,日历,天气,番茄钟,备忘录,股票,书签,多引擎搜索,多端同步,web.flextab.cn"
         />
         <meta name="author" content="FlexTab" />
         <meta name="application-name" content="FlexTab" />
@@ -58,23 +58,65 @@
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
-                "@type": "SoftwareApplication",
-                "name": "FlexTab 新标签页",
-                "description": "把浏览器新标签页变成可自由布置的桌面：54 个效率小组件、7 种动态壁纸、多引擎搜索与多端同步，支持 Chrome、Edge 扩展与网页版。",
-                "applicationCategory": "BrowserApplication",
-                "operatingSystem": "Any",
-                "inLanguage": "zh-CN",
-                "offers": {
-                    "@type": "Offer",
-                    "price": "0",
-                    "priceCurrency": "CNY"
-                },
-                "featureList": [
-                    "54 个效率小组件",
-                    "7 种动态壁纸与自定义背景",
-                    "拖拽排布与书签分组",
-                    "多引擎搜索",
-                    "多端同步"
+                "@graph": [
+                    {
+                        "@type": "SoftwareApplication",
+                        "name": "FlexTab 新标签页",
+                        "description": "把浏览器新标签页与起始页变成可自由布置的桌面：54 个效率小组件、7 种动态壁纸、多引擎搜索与多端同步，支持 Chrome、Edge 扩展与网页版。",
+                        "applicationCategory": "BrowserApplication",
+                        "operatingSystem": "Any",
+                        "inLanguage": "zh-CN",
+                        "offers": {
+                            "@type": "Offer",
+                            "price": "0",
+                            "priceCurrency": "CNY"
+                        },
+                        "featureList": [
+                            "54 个效率小组件",
+                            "7 种动态壁纸与自定义背景",
+                            "拖拽排布与书签分组",
+                            "多引擎搜索",
+                            "多端同步"
+                        ]
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "inLanguage": "zh-CN",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "FlexTab 支持哪些浏览器？",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "支持 Chrome 与 Edge 扩展；使用其他浏览器时，也可以直接打开 web.flextab.cn 网页版。"
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "不安装扩展也能用吗？",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "能。网页版就是完整的新标签页桌面，壁纸、主题、小组件和布局都能使用。"
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "需要付费或注册吗？",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "免费使用，无需注册即可开始布置桌面；登录后可在多台设备之间同步布局与设置。"
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "可以自定义壁纸和小组件吗？",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "可以。提供 7 种动态壁纸与自定义图片、视频背景，54 个小组件可自由拖拽、调整位置与大小。"
+                                }
+                            }
+                        ]
+                    }
                 ]
             }
         </script>
@@ -510,7 +552,7 @@
 
             /* 特性 */
             .features {
-                padding: 40px 0 88px;
+                padding: 40px 0 64px;
             }
 
             .feature-grid {
@@ -535,6 +577,66 @@
 
             .feature p {
                 margin: 0;
+                color: var(--muted);
+                font-size: 14px;
+                line-height: 1.75;
+            }
+
+            /* 常见问题 */
+            .faq {
+                padding: 0 0 80px;
+            }
+
+            .faq-inner {
+                max-width: 760px;
+                margin: 0 auto;
+            }
+
+            .faq h2 {
+                margin: 0 0 18px;
+                text-align: center;
+                font-size: 20px;
+                letter-spacing: -0.01em;
+            }
+
+            .faq details {
+                margin-bottom: 10px;
+                border: 1px solid var(--border);
+                border-radius: 14px;
+                background: var(--surface);
+            }
+
+            .faq summary {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 15px 20px;
+                cursor: pointer;
+                list-style: none;
+                font-size: 15px;
+                font-weight: 600;
+            }
+
+            .faq summary::-webkit-details-marker {
+                display: none;
+            }
+
+            .faq summary::after {
+                content: "+";
+                color: var(--brand);
+                font-size: 18px;
+                font-weight: 400;
+                line-height: 1;
+            }
+
+            .faq details[open] summary::after {
+                content: "−";
+            }
+
+            .faq details p {
+                margin: 0;
+                padding: 0 20px 16px;
                 color: var(--muted);
                 font-size: 14px;
                 line-height: 1.75;
@@ -618,7 +720,11 @@
                 }
 
                 .features {
-                    padding: 24px 0 64px;
+                    padding: 24px 0 56px;
+                }
+
+                .faq {
+                    padding: 0 0 60px;
                 }
             }
 
@@ -663,10 +769,10 @@
         <main id="top">
             <section class="hero" aria-labelledby="hero-title">
                 <div class="wrap">
-                    <p class="eyebrow">免费使用 · 无需注册</p>
+                    <p class="eyebrow">浏览器美化 · 免费使用 · 无需注册</p>
                     <h1 id="hero-title">把新标签页，<br /><span>变成你的桌面</span></h1>
                     <p class="lead">
-                        54 个效率小组件、7 种动态壁纸，拖拽排布、多端同步。常用网站与每日信息，打开浏览器就能看到。
+                        把浏览器起始页变成自己的桌面：54 个效率小组件、7 种动态壁纸，拖拽排布、多端同步。常用网站与每日信息，打开浏览器就能看到。
                     </p>
 
                     <div class="entries" id="get" aria-label="选择使用方式">
@@ -772,6 +878,30 @@
                             <h2>一处设置，多端一致</h2>
                             <p>书签分组、多引擎搜索、浅色与深色外观，登录后可在多台设备之间同步布局与设置。</p>
                         </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="faq" id="faq" aria-labelledby="faq-title">
+                <div class="wrap">
+                    <div class="faq-inner">
+                        <h2 id="faq-title">常见问题</h2>
+                        <details>
+                            <summary>FlexTab 支持哪些浏览器？</summary>
+                            <p>支持 Chrome 与 Edge 扩展；使用其他浏览器时，也可以直接打开 web.flextab.cn 网页版。</p>
+                        </details>
+                        <details>
+                            <summary>不安装扩展也能用吗？</summary>
+                            <p>能。网页版就是完整的新标签页桌面，壁纸、主题、小组件和布局都能使用。</p>
+                        </details>
+                        <details>
+                            <summary>需要付费或注册吗？</summary>
+                            <p>免费使用，无需注册即可开始布置桌面；登录后可在多台设备之间同步布局与设置。</p>
+                        </details>
+                        <details>
+                            <summary>可以自定义壁纸和小组件吗？</summary>
+                            <p>可以。提供 7 种动态壁纸与自定义图片、视频背景，54 个小组件可自由拖拽、调整位置与大小。</p>
+                        </details>
                     </div>
                 </div>
             </section>
